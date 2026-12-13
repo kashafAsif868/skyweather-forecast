@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Weather Forecast</h1>
+            <p>Check the current weather of any city</p>
+        </header>
+
+        <form method="POST" action="/">
+            <input
+                type="text"
+                name="city"
+                placeholder="Enter city name..."
+                value="{{ city }}"
+                required
+            >
+            <button type="submit">Search Weather</button>
+        </form>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if weather %}
+            <section class="weather-card">
+                <h2>{{ city }}</h2>
+                <p class="date">{{ weather.time }}</p>
+
+                <div class="temperature">
+                    {{ weather.temperature }}°C
+                </div>
+
+                <h3>{{ weather.description }}</h3>
+
+                <div class="details">
+                    <div class="detail-box">
+                        <span>Feels Like</span>
+                        <strong>{{ weather.feels_like }}°C</strong>
+                    </div>
+
+                    <div class="detail-box">
+                        <span>Humidity</span>
+                        <strong>{{ weather.humidity }}%</strong>
+                    </div>
+
+                    <div class="detail-box">
+                        <span>Wind Speed</span>
+                        <strong>{{ weather.wind }} km/h</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="forecast">
+                <h2>5-Day Forecast</h2>
+
+                <div class="forecast-list">
+                    {% for day in forecast %}
+                        <div class="forecast-item">
+                            <h3>{{ day.date }}</h3>
+                            <p>{{ day.description }}</p>
+                            <strong>
+                                {{ day.max_temp }}°C /
+                                {{ day.min_temp }}°C
+                            </strong>
+                            <p>Rain: {{ day.rain }} mm</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        <footer>
+            <p>Weather data provided by Open-Meteo</p>
+        </footer>
+    </div>
+
+</body>
+</html>
